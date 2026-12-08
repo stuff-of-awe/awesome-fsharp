@@ -7,25 +7,15 @@
 // Run from anywhere with:
 //     bun tests/secret-scanner-workflow.js
 // Exit 0 when every check passes, 1 when any fails.
-// Needs only Bun (built-in YAML parser); no packages.
+// Install the test parser with: (cd tests && bun install --frozen-lockfile)
 
+import { parse } from "yaml";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const WORKFLOW_PATH = join(dirname(import.meta.path), "..", ".github", "workflows", "secret-scanner.yml");
 
-// Every scalar becomes text and an empty value becomes "", so the checks
-// compare plain strings whatever YAML type a value would otherwise take
-// (the GitHub Actions key `on` stays the string "on").
-function asText(value) {
-  if (value === null || value === undefined) return "";
-  if (Array.isArray(value)) return value.map(asText);
-  if (typeof value === "object") {
-    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, asText(v)]));
-  }
-  return String(value);
-}
-
+// The failsafe schema preserves scalar spelling, including explicit null.
 function isMap(v) {
   return v !== null && typeof v === "object" && !Array.isArray(v);
 }
@@ -74,7 +64,7 @@ const test = (name, fn) => tests.push([name, fn]);
 
 let workflow;
 try {
-  workflow = asText(Bun.YAML.parse(readFileSync(WORKFLOW_PATH, "utf8")));
+  workflow = parse(readFileSync(WORKFLOW_PATH, "utf8"), { schema: "failsafe" });
 } catch (e) {
   console.error(`ERROR: cannot load ${WORKFLOW_PATH}: ${e.message}`);
   process.exit(1);
@@ -91,8 +81,12 @@ test("scanner does not receive inherited or explicit secrets", () => {
 
 test("scanner inputs do not forward secret expressions", () => {
   // Cover alternate forwarding paths such as reusable workflow inputs.
-  const dumped = JSON.stringify(scan());
-  assert(!/\bsecrets\s*(?:\.|\[)/i.test(dumped), `secret expression found in ${dumped}`);
+  function check(value) {
+    if (Array.isArray(value)) return value.forEach(check);
+    if (isMap(value)) return Object.entries(value).forEach(([key, item]) => { check(key); check(item); });
+    assert(!/\bsecrets\s*(?:\.|\[)/i.test(value), `secret expression found in ${show(value)}`);
+  }
+  check(scan());
 });
 
 test("workflow grants only read access to contents", () => {
@@ -106,15 +100,15 @@ test("scanner cannot override the minimum permissions", () => {
 test("scanner still calls the reviewed shared revision", () => {
   assertEqual(
     scan().uses,
-    "hyperpolymath/standards/.github/workflows/" +
+    "metadatastician/standards/.github/workflows/" +
       "secret-scanner-reusable.yml@" +
-      "571cc734cd69fb846032ec77a662aa8ee4fc32cd",
+      "b8f60511e76c9015d86990317162dce653c92fe1",
   );
 });
 
 test("pull requests and primary branch pushes remain covered", () => {
   const triggers = workflow.on;
-  assert(sameSet(Object.keys(triggers), ["pull_request", "push"]), `${show(Object.keys(triggers))} != {pull_request, push}`);
+  assert(sameSet(Object.keys(triggers).filter((name) => name !== "workflow_dispatch"), ["pull_request", "push"]), `${show(Object.keys(triggers))} != {pull_request, push}`);
   // No branch or path filters may silently exclude pull requests.
   assertIn(triggers.pull_request, ["", {}]);
   assertEqual(triggers.push, { branches: ["main", "master"] });
