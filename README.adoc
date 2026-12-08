@@ -605,7 +605,7 @@ useful Fable-related tutorials, libraries and software.
 
 ==== Websites
 
-* http://c4fsharp.net/[Community for F#] - Links to dojos and recordings
+* https://github.com/c4fsharp/c4fsharp.github.io[Community for F#] - Links to dojos and recordings
 of community presentations.
 * https://www.decompiler.com/[Decompiler.com] - Online C#/VB/F#
 decompiler.
