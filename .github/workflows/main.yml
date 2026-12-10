@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-﻿name: Main
+name: Main
 
 on:
   push:
@@ -16,4 +16,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - run: npx awesome-lint README.md
+      - name: Render the AsciiDoc catalogue for Markdown checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends asciidoctor pandoc
+          asciidoctor -S secure -e -a idprefix= -a idseparator=- -o - README.adoc |
+            pandoc --from=html-native_divs-native_spans --shift-heading-level-by=-1 --to=gfm --wrap=none -o README.md
+          test -s README.md
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version: 1.4.3
+      - run: bunx --bun awesome-lint@2.3.0 README.md

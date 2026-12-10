@@ -62,34 +62,15 @@ Asynchronous&#44; and Parallel Programming]
 
 === F# Wrappers for Popular .NET Libraries
 
-Looking to have a more enjoyable experience when consuming a popular
-.NET library? Here is a quick table.
+These .NET libraries have F# wrappers:
 
-[width="100%",cols="44%,56%",options="header",]
-|===
-|.NET Library |F# Wrapper
-|https://github.com/dotnet/aspnetcore/tree/main/src/Components[ASP.NET
-Core Blazor] |https://github.com/fsbolero/Bolero[Bolero]
-
-|https://github.com/dotnet/aspnetcore[ASP.NET Core]
-|https://github.com/giraffe-fsharp/Giraffe[Giraffe] (+ optionally
-https://github.com/SaturnFramework/Saturn[Saturn])https://github.com/Lanayx/Oxpecker[Oxpecker]
-
-|https://github.com/AvaloniaUI/Avalonia[Avalonia]
-|https://github.com/fsprojects/Avalonia.FuncUI[Avalonia.FuncUI]
-
-|https://github.com/dotnet/maui[MAUI]/https://github.com/xamarin/Xamarin.Forms[Xamarin.Forms]
-|https://github.com/fabulous-dev/Fabulous[Fabulous]
-
-|https://github.com/microsoft/testfx[MSTest]/https://github.com/nunit/nunit[NUnit]/https://github.com/xunit/xunit[xUnit.net]
-|https://github.com/fsprojects/FsUnit[FsUnit]
-
-|https://github.com/dotnet/runtime/tree/main/src/libraries/System.Text.Json[System.Text.Json]
-|https://github.com/Tarmil/FSharp.SystemTextJson[FSharp.SystemTextJson]
-
-|https://github.com/dotnet/wpf[WPF]
-|https://github.com/elmish/Elmish.WPF[Elmish.WPF]
-|===
+* https://github.com/dotnet/aspnetcore/tree/main/src/Components[ASP.NET Core Blazor] - Build F# applications with https://github.com/fsbolero/Bolero[Bolero].
+* https://github.com/dotnet/aspnetcore[ASP.NET Core] - Define handlers with https://github.com/giraffe-fsharp/Giraffe[Giraffe], optionally with https://github.com/SaturnFramework/Saturn[Saturn], or use https://github.com/Lanayx/Oxpecker[Oxpecker].
+* https://github.com/AvaloniaUI/Avalonia[Avalonia] - Define user interfaces with https://github.com/fsprojects/Avalonia.FuncUI[Avalonia.FuncUI].
+* https://github.com/dotnet/maui[MAUI] - Build functional applications with https://github.com/fabulous-dev/Fabulous[Fabulous], which also supported https://github.com/xamarin/Xamarin.Forms[Xamarin.Forms].
+* https://github.com/microsoft/testfx[MSTest] - Write assertions with https://github.com/fsprojects/FsUnit[FsUnit], also available for https://github.com/nunit/nunit[NUnit] and https://github.com/xunit/xunit[xUnit.net].
+* https://github.com/dotnet/runtime/tree/main/src/libraries/System.Text.Json[System.Text.Json] - Serialize F# types with https://github.com/Tarmil/FSharp.SystemTextJson[FSharp.SystemTextJson].
+* https://github.com/dotnet/wpf[WPF] - Build model-view-update applications with https://github.com/elmish/Elmish.WPF[Elmish.WPF].
 
 === Actor Frameworks
 
@@ -520,22 +501,22 @@ JavaScript.
 === .NET Core Templates
 
 * https://github.com/MNie/FSharpNetCoreWebApiTemplate[ASP.NET Core
-WebAPI F# Template] - `+dotnet new -i WebAPI.FSharp.Template::*+`
+WebAPI F# Template] - `+dotnet new -i WebAPI.FSharp.Template::*+`.
 * https://github.com/MNie/Expecto.Template[Expecto Template] -
-`+dotnet new -i Expecto.Template::*+`
+`+dotnet new -i Expecto.Template::*+`.
 * http://fable.io[Fable&#44; F# |> Babel] -
-`+dotnet new -i Fable.Template::*+`
+`+dotnet new -i Fable.Template::*+`.
 * https://github.com/fable-compiler/fable-elmish[Fable-elmish] -
-`+dotnet new -i Fable.Template.Elmish.React::*+`
+`+dotnet new -i Fable.Template.Elmish.React::*+`.
 * https://github.com/giraffe-fsharp/giraffe-template[Giraffe Template] -
-`+dotnet new -i "giraffe-template::*"+`
+`+dotnet new -i "giraffe-template::*"+`.
 * https://github.com/TheAngryByrd/MiniScaffold[MiniScaffold] - F#
 Template for creating and publishing libraries targeting .NET Full
-(net45) and Core (netstandard1.6), `+dotnet new -i MiniScaffold::*+`
+(net45) and Core (netstandard1.6), `+dotnet new -i MiniScaffold::*+`.
 * https://github.com/MNie/NancyFxCore[NancyFx Template] -
-`+dotnet new -i NancyFx.Core.Template::*+`
+`+dotnet new -i NancyFx.Core.Template::*+`.
 * https://github.com/SAFE-Stack/SAFE-template[SAFE Stack Template] -
-`+dotnet new -i SAFE.Template::*+`
+`+dotnet new -i SAFE.Template::*+`.
 
 === Resources
 
@@ -605,7 +586,7 @@ useful Fable-related tutorials, libraries and software.
 
 ==== Websites
 
-* http://c4fsharp.net/[Community for F#] - Links to dojos and recordings
+* https://github.com/c4fsharp/c4fsharp.github.io[Community for F#] - Links to dojos and recordings
 of community presentations.
 * https://www.decompiler.com/[Decompiler.com] - Online C#/VB/F#
 decompiler.
