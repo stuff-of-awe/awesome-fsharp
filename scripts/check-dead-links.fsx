@@ -58,7 +58,7 @@ let checkLinkStatus (client: HttpClient) (url: string) = task {
         try
             let! result = retryPipeline.ExecuteOutcomeAsync(
                 (fun _ _ -> ValueTask<Outcome<Success>>(task {
-                    let! response = client.GetAsync url
+                    use! response = client.GetAsync url
                     return
                         match response.StatusCode with
                         | HttpStatusCode.OK -> Outcome.FromResult(Success)
@@ -101,6 +101,8 @@ let links =
 
 let results = Async.RunSynchronously(async {
     use client = new HttpClient()
+    client.DefaultRequestHeaders.UserAgent.ParseAdd(
+        "awesome-fsharp-link-checker/1.0 (+https://github.com/stuff-of-awe/awesome-fsharp)")
     return! links |> Seq.map(fun url -> async {
         let! status = Async.AwaitTask <| checkLinkStatus client url
         return url, status
